@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ch}{char}
+\newcommand{\num}{\mathrm{num}}
+\newcommand{\Ql}{\mathbb Q_\ell}
+\newcommand{\Zz}{\mathcal Z}
+\title{Numerical-motive defect bounds and correspondence certificates for weight--monodromy}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026\\\small Research note for MathDB \#378011}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an actual proper projective strictly semistable model over a local trait with finite residue field, we compare the failure dimensions of the weight spectral sequence's monodromy isomorphisms in two categories: numerical motives of the strata and $\ell$-adic vector spaces. The sum of the $\ell$-adic failure dimensions in a fixed total degree is at most the numerical failure dimension plus the excess of the numerical row-cohomology dimension over the generic-fibre Betti number. We construct simultaneous algebraic correspondence projectors removing the numerically split parts of each row, without assuming that numerical equivalence equals homological equivalence. The remaining numerical-rank discrepancies are bounded by common Frobenius factors of consecutive residual terms. A related finite intersection-trace certificate needs only proposed reverse correspondences, the stratum Betti numbers and generic-fibre Betti numbers. The resulting criteria suffice directly on a semistable alteration of the original variety, without passing to a self-product. The existence of certificates for arbitrary varieties is not proved. The note gives sufficient geometric tests and an obstruction to formal transfer, not a solution of the conjecture or an assertion of priority.
+\end{abstract}
+
+\section{Setting, conventions and target}
+Let $K$ be a non-Archimedean local field with finite residue field $k=\mathbb F_q$ of characteristic $p$, and $\ell\ne p$. The conjecture \cite{mathdb,RZ,Ito} asserts that, for every smooth proper $K$-variety $X$, each eigenvalue of geometric Frobenius on $\Gr^M_j H^m(X_{\overline K},\Ql)$ is algebraic of Weil weight $m+j$. Here a Weil weight $w$ means absolute value $q^{w/2}$ under every complex embedding, and $M$ is the zero-centred monodromy filtration. In equal characteristic the conjecture is known \cite{Ito}. We work with the mixed-characteristic reduction, although the identities below also hold for the equal-characteristic models. We use neither $\ell=p$ cohomology nor Frobenius semisimplicity.
+
+Let $\Zz$ be a proper projective strictly semistable model with smooth generic fibre $Z$ of pure dimension $D$. After an unramified finite extension, arrange that the components and strata used in the spectral sequence are defined over the residue field, and fix an ordering. Write $Y^{(t)}$ for the disjoint union of $t$-fold component intersections, smooth projective over $k$. Out-of-range degrees and strata are zero. All special-fibre cohomology is geometric. Use the Rapoport--Zink indexing \cite[Thm.~2.10]{RZ}, \cite[Thm.~4.1, Rem.~4.2]{KIto}:
+\begin{equation}\label{eq:rz}
+ E_1^{a,b}(\ell)=\bigoplus_{j\ge\max(0,-a)}
+ H^{b-2j}(Y^{(a+2j+1)},\Ql)(-j).
+\end{equation}
+The horizontal differential $d^{a,b}$ is alternating restriction $\rho$ (same $j$) plus alternating Gysin $g$ (target index $j-1$). The signs are the incidence signs with $\rho^2=g^2=\rho g+g\rho=0$ in the applicable degrees, so $d^2=0$. Terms absent from the target are discarded. The monodromy operator $N:E_1^{a,b}\to E_1^{a+2,b-2}(-1)$ is the identity on summands with target index $j-1$ present, and is zero otherwise. It commutes with $d$. A common nonzero normalization of $N$ is immaterial. A twist $(-j)$ raises weight by $2j$. Deligne's purity theorem makes row $b$ pure of weight $b$ \cite{Deligne}; higher differentials vanish by distinct weights. Consequently $E_2^{a,b}$ is the weight-$b$ graded piece in total degree $a+b$. This last statement uses the Frobenius-stable filtration and the distinct generalized eigenvalue weights, not semisimplicity. The weight--monodromy assertion in degree $m$ is equivalent to all the maps
+\begin{equation}\label{eq:comparison}
+ N^r:E_2^{-r,m+r}\longrightarrow E_2^{r,m-r}(-r),\qquad 1\le r\le D,
+\end{equation}
+being isomorphisms: these are exactly the defining isomorphisms of the monodromy filtration for the weight filtration shifted by $m$. Denote their kernel and cokernel dimensions by $\kappa_{mr,\ell}$ and $\chi_{mr,\ell}$ and their sum over $r$ by $\mathcal D_{m,\ell}$.
+
+\section{The local rank calculation on the strata}
+Fix $m,r$, shift row $m+r$ so column $-r$ has degree zero, and denote the resulting complex by $C$. Shift row $m-r$ so column $r$ has degree zero, twist it by $(-r)$ and denote it by $A$. Set
+\[
+\begin{array}{ccccccc}
+ C^{-1}&\xrightarrow{p_0}& C^0&\xrightarrow{u}&C^1\\
+ &&\downarrow f&&\\[-5pt]
+ A^{-1}&\xrightarrow{v}& A^0&\xrightarrow{z}&A^1 .
+\end{array}
+\]
+The map $f$ is the degree-zero component of the chain map $N^r:C\to A$; it is an isomorphism already on the first page, by reindexing $j\mapsto j-r$. Define the correspondence $T=uf^{-1}v:A^{-1}\to C^1$.
+\begin{lemma}\label{lem:rank}
+In finite-dimensional vector spaces, and also in any semisimple abelian category with an additive dimension, the following identities hold (ranks mean dimensions of images):
+\begin{align}
+ \kappa_{mr}&=\rk v-\rk p_0-\rk T,\label{eq:k}\\
+ \chi_{mr}&=\rk u-\rk z-\rk T.\label{eq:c}
+\end{align}
+In \eqref{eq:rz}, the only possibly nonzero block of $T$ is, up to the normalization of $N$, the actual stratum correspondence
+\begin{equation}\label{eq:grho}
+ g\rho:H^{m-r}(Y^{(r)})(-r)\longrightarrow H^{m-r+2}(Y^{(r)})(1-r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Identify $C^0$ and $A^0$ via $f$. We have $\im p_0\subseteq\ker u$, $\im p_0\subseteq\im v$, $\ker u\subseteq\ker z$, $\im v\subseteq\ker z$. The induced map on cohomology has kernel $(\ker u\cap\im v)/\im p_0$ and cokernel $\ker z/(\ker u+\im v)$. Now $\dim(\ker u\cap\im v)=\rk v-\rk T$ and $\dim(\ker u+\im v)=\dim\ker u+\rk T$. Substitution yields the identities, also for additive dimensions by the same short exact sequences.
+
+The $j'\ge1$ summands of $A^{-1}$ are in the image of $N^r:C^{-1}\to A^{-1}$: source column $-r-1$ has $j\ge r+1$, while target column $r-1$ has $j'\ge0$. On these summands $T$ vanishes by $up_0=0$ and commutation. The $j'=0$ summand is $H^{m-r}(Y^{(r)})(-r)$. The map $v$ on it is restriction into the $j'=0$ summand of $A^0$. Lifting by $f^{-1}$ puts this in the $j=r$ summand of $C^0$. Applying $u$ gives the restriction twice, which is zero, and the Gysin after restriction, which is \eqref{eq:grho} in the $j=r-1$ summand of $C^1$. This checks the two Tate twists and the boundary column $r=1$ as well.
+\end{proof}
+The rank calculation is closely related to the restriction/Gysin formulations in M. Saito's Proposition 2.2 \cite{MSaito}; we use it to transfer quantitative defects between different equivalence relations on correspondences.
+
+\section{Numerical motives and finite trace witnesses}
+We use rational numerical motives over $k$, a semisimple abelian category by Jannsen's Theorem 1 \cite{Jannsen}. No $\ell$-adic realization functor on this category is assumed. Instead, we work with explicit lifts of selected numerical morphisms as algebraic cycles. Here are the precise facts that make the transfer possible.
+
+For each smooth projective stratum $W$ the polynomials $\det(t-F\mid H^i(W))$ are rational and independent of $\ell$ by purity and the zeta function. Distinct degrees have disjoint roots. The Chinese remainder theorem for these polynomials produces rational polynomials in the Frobenius correspondence acting as the cohomological degree projectors, simultaneously for every $\ell$ (including possible Jordan blocks). This is the usual finite-field K\"unneth-projector construction \cite{KM}. Their numerical classes are idempotents: a projected correspondence acting as zero on all cohomology is homologically zero by K\"unneth and Poincar\'e duality, hence numerically zero. Form the numerical objects
+\begin{equation}\label{eq:numrows}
+ C_{\num}^{a,b}=\bigoplus_{j\ge\max(0,-a)} h^{b-2j}(Y^{(a+2j+1)})(-j).
+\end{equation}
+The restriction/Gysin and monodromy maps are induced by graphs, their transposes, and identities with the indicated projectors. All relations used in Lemma \ref{lem:rank} descend from the actual projected cohomological maps. In particular these are genuine complexes and chain maps modulo numerical equivalence. Inverse $f^{-1}$ is the inverse summand reindexing. All terms of each row have cohomological parity $b\bmod 2$, unchanged by Tate twisting; the two rows of a comparison have the same parity.
+
+For a numerical direct summand $I$ of a sum of such pure-parity projected cohomology objects, define its ordinary dimension by
+\[
+ |I|=(-1)^b\tr_{\num}(1_I).
+\]
+The trace here is the categorical (intersection) trace. It is additive and cyclic. The trace of any actual lift on a pure-parity projected object equals $(-1)^b$ times its numerical trace, since the trace of a correspondence is its diagonal intersection, or the alternating trace of its cohomology action \cite[Lemma 1]{Jannsen}. For a direct sum take the sum of the diagonal block traces. In particular these ordinary traces and traces of powers are rational, independent of $\ell$. The following elementary lifting arguments justify the use of ordinary dimensions and ranks.
+
+\begin{lemma}[Projector and trace-rank lifts]\label{lem:projector}
+Let $U,V$ be actual projected sums of a single common cohomological parity, with projections given by rational cycles acting idempotently at every $\ell$. Write $U_{\num},V_{\num}$ for their numerical classes.
+\begin{enumerate}
+\item Every numerical idempotent $e$ on $U_{\num}$ has a rational cycle lift, sandwiched by the projectors, whose action is idempotent at every $\ell$ and has rank $|\im e|$. This dimension is a nonnegative integer, zero only for the zero object.
+\item For an actual projected correspondence $d:U\to V$ set $\nu(d)=|\im d_{\num}|$. Then $\nu(d)\le \rk_\ell d$ for every $\ell$. More precisely
+\begin{equation}\label{eq:tracecert}
+ \nu(d)=\max_s\deg_t\det(1-t s_\ell d_\ell),
+\end{equation}
+where $s$ ranges over rational reverse correspondences $V\to U$, projected on source and target. Each polynomial in this maximum is computed by Newton identities from the first $\dim U_\ell$ ordinary traces of $(sd)^i$, which are signed intersection numbers.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Lift $e$ by a projected correspondence $E$. For all positive $i$, $\tr(E_\ell^i)=|\im e|$ because the numerical class is $e^i=e$. The only possible nonzero eigenvalue of $E_\ell$ is $1$: if $\lambda$ ranges over distinct nonzero eigenvalues with multiplicities $n_\lambda$, subtract consecutive power traces to get $\sum n_\lambda\lambda^i(\lambda-1)=0$ for all $i\ge1$. The Vandermonde matrix for the distinct nonzero $\lambda$ is invertible in characteristic zero. Thus $|\im e|$ is exactly the multiplicity of $1$, independent of $\ell$. Choose $M\ge1$ at least the dimension of $U_\ell$ (known independently of $\ell$ by the trace of its projector). By CRT take a rational polynomial $P$ with $P\equiv0\pmod{t^M}$, $P\equiv1\pmod{(t-1)^M}$. The correspondence $P(E)$, with the identity of the projected object as constant term convention, projects onto the generalized $1$-eigenspace, and its numerical class is $e$. If the dimension is zero, $E_\ell$ is nilpotent, so a power is homologically zero and hence $e=0$.
+
+By numerical semisimplicity, a numerical reverse $s$ exists such that $sd$ and $ds$ are idempotents on the complement of the kernel and on the image, respectively, and $d$ induces an isomorphism on these two summands. Take any actual projected lift $S$ of this reverse. The same power-trace argument applied to $Sd$ gives generalized $1$-eigenspace dimension $\nu(d)$. This subspace injects under $d_\ell$, because $S_\ell d_\ell$ is invertible there. Thus the lower bound and attainment in \eqref{eq:tracecert} hold.
+
+For an arbitrary $s$, factor $d_{\num}=i\pi$ through its image $I$ (with $\pi$ a split epimorphism). Cyclicity gives $\tr((sd)^j)=\tr_I((\pi s i)^j)$ numerically. Use the numerical splitting of $\pi$ and part (1) to lift $I$ as an actual projected subspace of $U$ of dimension $|I|$. Lift the endomorphism $\pi s i$ by sandwiching a cycle with that projector. Its ordinary power traces agree with those of $s_\ell d_\ell$, using the common parity. Power traces determine the multiset of nonzero eigenvalues with multiplicities (by Newton identities or a Vandermonde argument), so $\deg_t\det(1-t s_\ell d_\ell)\le|I|$. This proves the maximum statement. For any proposed $s$ the degree is a lower bound for $\rk d_\ell$, since the generalized nonzero-eigenvalue space of $sd$ injects under $d$. Newton identities compute the determinant from finitely many traces, and the traces depend only on rational cycles and their intersections. The dimension of $U$ is itself its signed projector trace.
+\end{proof}
+Numerical cohomology dimensions in the following sections are therefore genuine nonnegative integers, including for subquotients, which split inside the terms. For numerical maps write $\rk_{\num}=\nu$. Lemma \ref{lem:rank} applies with this dimension. In particular it defines nonnegative $\kappa_{mr,\num},\chi_{mr,\num}$ and $\mathcal D_{m,\num}$ from the numerical row-cohomology maps. These are not claimed to be dimensions of the $\ell$-adic realization of an abstract numerical object.
+
+\section{The Betti-excess transfer theorem}
+Put
+\begin{align*}
+ e_m&=\sum_{a+b=m}\dim E_1^{a,b}(\ell),&
+ B_m^{\num}&=\sum_{a+b=m}|H^a(C_{\num}^{\bullet,b})|,\\
+ R_m^\ell&=\sum_{a+b=m}\rk_\ell d^{a,b},&
+ R_m^{\num}&=\sum_{a+b=m}\nu(d^{a,b}),\\
+ \epsilon_\ell(d)&=\rk_\ell d-\nu(d),&
+ J_m^\ell&=R_m^\ell-R_m^{\num}.
+\end{align*}
+Here $e_m$ is independent of $\ell$ and $\epsilon_\ell,J_m^\ell$ are nonnegative. Denote the generic-fibre Betti number in degree $m$ by $\beta_m$. In mixed characteristic it is independent of $\ell$: descend the smooth proper variety to a finitely generated subfield of $K$ over $\mathbb Q$, embed that field in $\mathbb C$, and use geometric base change and Betti comparison. In equal characteristic one may retain $\beta_{m,\ell}$ throughout; no independence assertion there is needed. We use only the mixed-characteristic case for the simultaneous-prime conclusion.
+
+\begin{theorem}[Numerical-motive transfer]\label{thm:transfer}
+For every degree $m$ of an actual proper projective strictly semistable model as above,
+\begin{equation}\label{eq:transfer}
+ \boxed{\mathcal D_{m,\ell}\le \mathcal D_{m,\num}+B_m^{\num}-\beta_m.}
+\end{equation}
+In particular $B_m^{\num}\ge\beta_m$. If the numerical comparisons are isomorphisms in degree $m$ and $B_m^{\num}=\beta_m$, then weight--monodromy holds in degree $m$ for every $\ell\ne p$ in mixed characteristic. No equality of homological and numerical equivalence is required.
+\end{theorem}
+\begin{proof}
+The dimension of row cohomology in either category is term dimension minus incoming and outgoing ranks. By $E_2$-degeneration in the actual sequence,
+\[
+ \beta_m=e_m-R_m^\ell-R_{m-1}^\ell,\qquad
+ B_m^{\num}=e_m-R_m^{\num}-R_{m-1}^{\num}.
+\]
+Subtracting gives the exact budget
+\begin{equation}\label{eq:budget}
+ B_m^{\num}-\beta_m=J_m^\ell+J_{m-1}^\ell.
+\end{equation}
+Subtract \eqref{eq:k}--\eqref{eq:c} in the two categories, with the actual and numerical correspondence $T$ of \eqref{eq:grho}:
+\begin{align*}
+ \kappa_{mr,\ell}&=\kappa_{mr,\num}+\epsilon_\ell(v)-\epsilon_\ell(p_0)-\epsilon_\ell(T),\\
+ \chi_{mr,\ell}&=\chi_{mr,\num}+\epsilon_\ell(u)-\epsilon_\ell(z)-\epsilon_\ell(T).
+\end{align*}
+The negative terms are nonpositive by Lemma \ref{lem:projector}. As $r$ varies, $u=d^{-r,m+r}$ runs through distinct slots of total degree $m$, and $v=d^{r-1,m-r}(-r)$ through distinct slots of total degree $m-1$ (twisting does not change ranks). Hence the sum of positive errors is at most $J_m^\ell+J_{m-1}^\ell$. Equations \eqref{eq:budget} and \eqref{eq:comparison} prove the assertion. No cancellation of unknown-sign discrepancies was used.
+\end{proof}
+
+\section{Removing numerically split blocks and bounding the remaining ranks}
+The budget \eqref{eq:budget} can be sharpened without a Betti-number equality. We construct residual row complexes using actual rational cycles, and compare their Frobenius spectra.
+
+\begin{lemma}[Simultaneous removal of split arrows]\label{lem:remove}
+For each row $b$, one can split off actual two-term contractible complexes, by rational correspondence projectors acting simultaneously at every $\ell$, so that the remaining terms are numerical lifts of $H^a(C_{\num}^{\bullet,b})$ and every remaining differential is numerically zero. The actual rank of the remaining arrow in slot $(a,b)$ is exactly $\epsilon_\ell(d^{a,b})$.
+\end{lemma}
+\begin{proof}
+For a current arrow $d:U\to V$, choose a numerical reverse as in Lemma \ref{lem:projector}, lift it as $s$, and take $P$ as there with $M$ bounding both term dimensions. Let $e_U=P(sd)$ and $e_V=P(ds)$, as actual correspondence projectors in cohomology and as numerical projectors. The relation $dP(sd)=P(ds)d$ holds by polynomial identities. Their images are carried isomorphically onto one another by $d$: the restrictions of $sd$ and $ds$ to the respective generalized $1$-eigenspaces are invertible, so $d$ is injective there and every element of the latter image is in the image of $d$ from the former (use $s$ and commutation). The preceding arrow lands in $\ker d$, killed by $e_U$ since $P(0)=0$. The following arrow kills $\im d$, hence kills $\im e_V$ because $P(0)=0$ makes $P(ds)$ factor through $d$. This splits off a two-term contractible summand of dimension $\nu(d)$ at each end. The complement is an actual projected subcomplex with numerically zero arrow at this slot. This operation does not change the ranks of the other arrows, either numerical or actual: on the discarded two-term summand they are zero. The assertions are at the level of projected cohomology for all $\ell$ and modulo numerical equivalence; no equality of cycles modulo rational equivalence is asserted.
+
+Apply this operation successively to each of the finitely many arrow slots. A processed arrow remains numerically zero after later restrictions to complements. All other numerical ranks are unchanged until processed, so in a fixed slot precisely its original numerical rank has been split off. The residual numerical differential is zero, and each split summand was contractible numerically, so the numerical residual terms are isomorphic to the numerical row cohomology. This proves the claimed actual rank difference. The construction only uses rational correspondences over $k$, hence all projectors commute with the appropriately twisted geometric Frobenius.
+\end{proof}
+
+Let $P_{a,b}(t)$ be the characteristic polynomial of geometric Frobenius on the residual projected space at slot $(a,b)$; for a zero term take $1$. These polynomials are rational, independent of $\ell$ and of the chosen removal: their traces of powers and dimensions are the signed categorical traces on the numerical row cohomology objects. Indeed Frobenius is natural for correspondences over $k$, with the scalar appropriate to the twist; the numerical identifications used in the proof commute with it. Define
+\[
+ s_{a,b}=\deg\gcd(P_{a,b},P_{a+1,b}).
+\]
+\begin{theorem}[Spectral-overlap refinement]\label{thm:overlap}
+For every slot, $\epsilon_\ell(d^{a,b})\le s_{a,b}$. Consequently
+\begin{align}\label{eq:overlap}
+\mathcal D_{m,\ell}\le \mathcal D_{m,\num}
+ &+\min\left(J_m^\ell,\sum_{r=1}^D s_{-r,m+r}\right)\notag\\
+ &+\min\left(J_{m-1}^\ell,\sum_{r=1}^D s_{r-1,m-r}\right).
+\end{align}
+If the numerical comparisons are isomorphisms and these indicated adjacent residual spectra are pairwise disjoint (at each indicated arrow), then weight--monodromy holds in degree $m$ even without a Betti-number equality hypothesis. The criterion is simultaneous for all $\ell\ne p$.
+\end{theorem}
+\begin{proof}
+The residual actual differential commutes with Frobenius. Over $\overline{\mathbb Q}_\ell$ it sends each generalized eigenspace into the eigenspace of the same eigenvalue in the target. Its rank on that sector is bounded by the minimum of the two multiplicities, regardless of Jordan structure. Summing gives the degree of the polynomial gcd. Lemma \ref{lem:remove} identifies its rank with the discrepancy. Repeat the proof of Theorem \ref{thm:transfer} using both this bound and the total budget for the positive errors. This gives \eqref{eq:overlap}. The gcd criterion and numerical comparisons are independent of $\ell$, proving the last assertion.
+\end{proof}
+This result localizes the transfer obstruction: if the numerical comparisons hold but an actual comparison fails, at least one relevant residual differential must be both numerically zero and nonzero on cohomology, between terms sharing a Frobenius factor. Also $B_m^{\num}>\beta_m$. It is not enough to know that a numerically trivial endomorphism is nilpotent; a nonzero numerically trivial map between two different terms can have positive rank.
+
+\section{A finite cycle certificate without computing numerical motives}
+There is a concrete version of the budget test requiring only finitely many proposed cycles and intersection numbers. For every row differential in total degrees $m-1,m$ choose a rational reverse correspondence $s$ (the zero choice is allowed), and set $\lambda(d)=\deg\det(1-t s_\ell d_\ell)$. For all additional arrows and $T$ appearing in Lemma \ref{lem:rank} choose such witnesses as well. In case a map appears more than once, use a consistent choice (and use the same value for a Tate twist). By Lemma \ref{lem:projector}, these are $\ell$-independent lower bounds for the actual ranks. For $T$ one may use \eqref{eq:grho} alone.
+
+Given $\beta_i$ through $i=m$, the actual total rank budgets can be calculated by
+\[
+ R_i^\ell=e_i-\beta_i-R_{i-1}^\ell,\qquad R_{-1}^\ell=0.
+\]
+There are no first-page terms in negative total degree: $a+b=(a+2j)+(b-2j)\ge0$ for a nonzero summand. Thus the initialization is valid. Put $J_i^\lambda=R_i^\ell-\sum_{a+b=i}\lambda(d^{a,b})\ge0$. The following gives a verifiable sufficient test.
+\begin{proposition}[Intersection-trace certificate]\label{prop:certificate}
+In the notation of Lemma \ref{lem:rank},
+\begin{align*}
+ \kappa_{mr,\ell}&\le \lambda(v)-\lambda(p_0)-\lambda(T)+J_{m-1}^\lambda,\\
+ \chi_{mr,\ell}&\le \lambda(u)-\lambda(z)-\lambda(T)+J_m^\lambda,\\
+ \mathcal D_{m,\ell}&\le J_m^\lambda+J_{m-1}^\lambda
+ +\sum_{r=1}^D\big[\lambda(v)+\lambda(u)-\lambda(p_0)-\lambda(z)-2\lambda(T)\big].
+\end{align*}
+If the last right-hand side is zero, or the individual bounds for all comparisons are zero, weight--monodromy holds in degree $m$. The data and conclusions are simultaneous for all $\ell\ne p$ in mixed characteristic.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:k}--\eqref{eq:c} substitute each rank by its lower bound plus its nonnegative error. The error sums along the indicated diagonals are exactly $J_i^\lambda$. Keep the positive errors and discard the negative ones; in the sum the positive error slots are distinct on each diagonal, as in Theorem \ref{thm:transfer}. All numerical quantities are obtained from the stated finite data and the recurrence, proving the result. A negative computed upper bound would signal inconsistent input, not a stronger certificate.
+\end{proof}
+This is a certificate, not an effective general algorithm for constructing the witness cycles or calculating generic Betti numbers. In particular trace witnesses can attain the numerical rank but need not attain the actual cohomological rank. The first genuinely unknown step is not Newton identities or a linear-algebra computation: it is to produce enough geometric reverse correspondences (or prove the numerical comparison and the residual bounds) on suitable models.
+
+\section{Alteration descent and why the remaining step is geometric}
+\begin{proposition}\label{prop:alter}
+Let $X$ be smooth proper of pure dimension over $K$. If, after a finite extension, a smooth proper alteration $f:Z\to X$ of the same dimension with a projective strictly semistable model satisfies one of the criteria above in degree $m$, then weight--monodromy holds for $H^m(X_{\overline K},\Ql)$. Conversely an existing weight--monodromy defect of $X$ cannot be erased by such an alteration.
+\end{proposition}
+\begin{proof}
+For a dominant generically finite proper map of smooth varieties of equal dimension, the degree-normalized trace gives $(\deg f)^{-1} f_* f^*=1$ in rational $\ell$-adic cohomology, by the projection formula and the fundamental class. There is no net Tate twist in equal dimension. Work componentwise if needed. These are Galois-equivariant maps and commute with monodromy. Thus the target cohomology is a direct summand of the source, and purity on the shifted monodromy grades descends: the direct-sum monodromy filtration is the monodromy filtration by uniqueness. The same argument shows that failure on the target forces failure on the source. In mixed characteristic the extension can be taken separable. On passing to a finite extension, $N$ changes by at most a nonzero scalar in chosen trivializations and the filtration is unchanged. Inertia acts through a finite group on monodromy grades; after a further finite extension with unipotent inertia its action on them is trivial. For any original lift of geometric Frobenius take a positive power in the extension's Galois group, then its graded action is that of the appropriate power of the extension's Frobenius (with $q$ replaced by $q^f$ for residue degree $f$). Algebraicity of this power of an eigenvalue implies algebraicity of the eigenvalue itself, and the absolute-value equality descends by taking the corresponding root under every embedding. Existence of proper projective strictly semistable alterations after finite extension is supplied by de Jong's alteration theorem \cite[Thm.~6.5]{deJ}, applied to a proper model, with the proper source identified with its projective compactification; this also permits reducing to projective generic fibres. We use no assertion that an arbitrary chosen alteration has better defects.
+\end{proof}
+In particular it is enough to find witnesses passing Proposition \ref{prop:certificate} on an alteration of $X$ itself. Neither a tensor-square criterion nor a larger central specialization image supplies those witnesses. If the criteria hold in all degrees on the alteration, the usual conditional local invariant-cycle theorem \cite[Cor.~3.11]{Illusie} gives specialization onto the monodromy invariants; the pairing of those invariants in complementary degrees then has rank equal to the reduced-invariant dimension by Poincar\'e duality and skew-adjointness of $N$. This connects the present direct criterion to specialization rank, without requiring a separate self-product argument. The invariant-cycle theorem is not used in the proof of our bounds.
+
+\paragraph{Adversarial tests.}
+Semisimplicity of the numerical category alone does not prove the numerical comparisons: nondegeneracy of a pairing on a space need not imply nondegeneracy on a specified image subspace. Saito's primitive nondegeneracy conditions precisely address this issue \cite[Thms.~0.2--0.4, Prop.~5.4]{MSaito}. Frobenius multiplicity-one arguments already occur there. Nor does numerical semisimplicity automatically transfer exactness to the actual realization. For a minimal abstract failure test take a rational linear category with objects $U,V$ realized as one-dimensional vector spaces, endomorphisms scalars, morphisms $U\to V$ arbitrary scalars and morphisms $V\to U$ zero. Close under direct sums and idempotent splittings. Quotient by the trace radical: the $U\to V$ arrow vanishes, and the quotient is semisimple, with the two scalar simples. Give both objects the same scalar Frobenius. In the two complexes $C=(U\xrightarrow{d}V)$ in degrees $0,1$, with $d$ realized as the identity, and $A=(U\to0)$, the chain map identity in degree zero and zero in degree one induces an isomorphism in degree zero in the quotient, but its actual cohomology map has cokernel of dimension one. The numerical rank is zero, the actual rank one, and the spectral overlap one. The numerical Betti excess in degree zero is one. This is a test of the formal transfer implication, not a geometric example or a counterexample to the conjecture. It explains why the extra terms in the transfer bound cannot simply be omitted on abstract grounds.
+
+Another proposed shortcut was to use monodromy purity of nearby cycles locally and push it through global proper cohomology. Lu--Zheng's examples \cite[Thm.~1.9, Ex.~4.4]{LuZheng} rule out preservation under projective pushforward for general monodromy-pure perverse sheaves. Those examples do not refute weight--monodromy for actual nearby cycles of smooth proper varieties. They exclude only the general sheaf-theoretic implication; any argument using actual geometric origins must supply an additional hypothesis or proof.
+
+\paragraph{Scope and next attack.}
+The most direct remaining route is to prove that the primitive restriction/Gysin correspondences of a suitable alteration admit numerical reverse cycles yielding all the needed rank comparisons, and then either saturate the Betti budget or eliminate the residual common-spectrum arrows. Numerical comparison failure itself is an additional obstacle, not resolved by the transfer theorem. The first-page identities only imply cocycle relations, not the required boundary or nondegeneracy relations. Standard-conjectural approaches and the known primitive criteria explain why arbitrary modifications or Frobenius eigenvalue information do not furnish a proof. The present note isolates a finite correspondence test and bounds the residual obstruction; it does not supply an alteration satisfying it beyond the established cases. The exact combined bounds in Theorems \ref{thm:transfer} and \ref{thm:overlap} were not located in the targeted primary-source comparison, but the rank formulas, motives and traces use classical machinery; no priority claim is made. The full unrestricted mixed-characteristic conjecture remains open in the literature examined.
+
+\paragraph{AI disclosure.} This note was developed, checked and written with substantial assistance from OpenAI ChatGPT (regular Chat). The two email addresses are contact bylines only. No independent human peer review or formal proof verification has been performed; the paper is a partial-result research note, not a prize claim or submission.
+
+\begin{thebibliography}{99}\small
+\bibitem{mathdb} MathDB, \emph{Weight--monodromy conjecture}, problem 378011, \url{https://mathdb.com/p/378011/weight-monodromy-conjecture}. Accessed 12 December 2026.
+\bibitem{Deligne} P. Deligne, La conjecture de Weil. II, Publ. Math. IHES \textbf{52} (1980), 137--252. \href{https://doi.org/10.1007/BF02684780}{doi:10.1007/BF02684780}.
+\bibitem{RZ} M. Rapoport and T. Zink, \emph{\"Uber die lokale Zetafunktion von Shimuravariet\"aten. Monodromiefiltration und verschwindende Zyklen in ungleicher Charakteristik}, Invent. Math. \textbf{68} (1982), 21--101, Satz 2.10.
+\bibitem{KIto} K. Ito, On a torsion analogue of the weight-monodromy conjecture, Doc. Math. \textbf{26} (2021), 1729--1770, Thm.~4.1, Rem.~4.2. \href{https://doi.org/10.4171/DM/854}{doi:10.4171/DM/854}.
+\bibitem{Ito} T. Ito, Weight-monodromy conjecture over equal characteristic local fields, Amer. J. Math. \textbf{127} (2005), 647--658. \url{https://arxiv.org/abs/math/0308141}.
+\bibitem{MSaito} M. Saito, Monodromy Filtration and Positivity, preprint v11 (2003), \url{https://arxiv.org/abs/math/0006162}.
+\bibitem{Jannsen} U. Jannsen, Motives, numerical equivalence, and semi-simplicity, Invent. Math. \textbf{107} (1992), 447--452. \href{https://doi.org/10.1007/BF01231898}{doi:10.1007/BF01231898}.
+\bibitem{KM} N. M. Katz and W. Messing, Some consequences of the Riemann hypothesis for varieties over finite fields, Invent. Math. \textbf{23} (1974), 73--77. \href{https://doi.org/10.1007/BF01405203}{doi:10.1007/BF01405203}.
+\bibitem{deJ} A. J. de Jong, Smoothness, semi-stability and alterations, Publ. Math. IHES \textbf{83} (1996), 51--93. \href{https://doi.org/10.1007/BF02698644}{doi:10.1007/BF02698644}.
+\bibitem{Illusie} L. Illusie, Autour du th\'eor\`eme de monodromie locale, Ast\'erisque \textbf{223} (1994), 9--57, Cor.~3.11. \url{https://www.numdam.org/item/AST_1994__223__9_0/}.
+\bibitem{LuZheng} Q. Lu and W. Zheng, Slopes and weights of $\ell$-adic cohomology of rigid spaces, arXiv:2502.05421v3 (9 July 2026), \url{https://arxiv.org/abs/2502.05421v3}.
+\end{thebibliography}
+\end{document}
