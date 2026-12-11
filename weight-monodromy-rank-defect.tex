@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdftitle={A specialization-pairing rank defect for weight-monodromy on self-products (revised)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Gr}{Gr}
+\newcommand{\Q}{\overline{\mathbb Q}_{\ell}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\spmap}{\operatorname{sp}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\OO}{\mathcal O}
+\title{A specialization-pairing rank defect for\\ weight--monodromy on self-products}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 (revised)\\\small Research note for MathDB \#378011}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a proper smooth variety over a local field, let the reduced monodromy invariants be $Q_N=\ker N/(\ker N\cap\im N)$. We compare their dimension with the rank of the cup-product pairing of classes specialized from a proper model. For arbitrary proper flat models the defect bounds the number of length-one monodromy strings with the wrong centre weight; for strictly semistable models it equals that number. We prove the equality by lifting cycles on the first page and using row-complex duality, and identify explicit lower-weight restriction/Gysin obstruction spaces. On a self-product this gives an explicit quadratic bound in the string multiplicities of the original variety. For a strictly semistable model the specialization rank is calculated from the restriction and Gysin maps between components and their double intersections; the other rank is calculated on the second page of the weight spectral sequence. In particular, a defect at most one on a suitable projective semistable alteration of the self-product suffices in the relevant even degree. The universal even-degree defect bound is equivalent to the weight--monodromy conjecture. The strictly semistable defect is intrinsic to the generic fibre, so further strictly semistable modifications cannot improve it. A general lower bound on the defect of an unmodified product model, illustrated by a split multiplicative elliptic curve, shows why that model cannot supply the required rank equality. The universal rank bound is not proved here, and no new unconditional geometric case of the conjecture or priority claim is made.
+\end{abstract}
+
+\section{Setting and the precise target}
+Let $K$ be a non-Archimedean local field with residue field $k=\mathbb F_q$ of characteristic $p$, and $\ell\ne p$. All cohomology below is geometric $\ell$-adic etale cohomology with coefficients $\Q$ unless indicated otherwise. For a proper smooth $K$-variety $X$, write $V_a=\HH^a(X_{\overline K},\Q)$. Fix a lift $F$ of geometric Frobenius. Trivializing the one-dimensional Tate space when considering ranks, the nilpotent logarithm $N:V_a\to V_a(-1)$ satisfies $FN=q^{-1}NF$ as an ordinary linear map. We use the zero-centred monodromy filtration $M$ characterized by $NM_j\subset M_{j-2}(-1)$ and the isomorphisms $N^j:\Gr^M_j\simeq\Gr^M_{-j}(-j)$ for $j\ge0$. The conjecture asserts that every eigenvalue on $\Gr^M_j V_a$ is algebraic and has absolute value $q^{(a+j)/2}$ under every complex embedding \cite{mathdb,RZ,Ito,Scholze}.
+
+A Weil weight $u$ means this absolute-value condition with exponent $u/2$. The existence of an integral Weil-weight decomposition for the chosen Frobenius on proper smooth cohomology is known independently of the conjecture: the Rapoport--Zink spectral sequence in the semistable case and de Jong's alterations in general give it \cite[\S2.3, Remark 7.2]{Ito}. We use the direct sum of generalized eigenspaces grouped by weight, not Frobenius semisimplicity. $N$ lowers weight by two. All weight assertions in this note concern algebraic eigenvalues under all embeddings.
+
+Finite extensions may be used, with $q$ replaced by $q^f$ for residue degree $f$. Purely inseparable extensions induce equivalences on geometric etale cohomology and identify absolute Galois groups; their residue fields are unchanged. For the separable part, the new absolute Galois group is an open subgroup of the original group. To descend a purity assertion for an arbitrary original Frobenius lift, take a power $F^h$ in the new absolute Galois group, where $f\mid h$. For the descent from a strictly semistable extension, inertia acts trivially on the monodromy graded pieces, so $F^h$ has the eigenvalues of the $(h/f)$-th power of a new geometric Frobenius. In general one may enlarge to a finite extension with unipotent inertia, taking a further power and its corresponding residue degree; weight assertions stable under this restriction also follow directly from the known Weil-weight filtration. Algebraicity of a power implies algebraicity of the original eigenvalue, and the absolute-value assertion descends by taking the $h$-th root. The monodromy filtration is unchanged by rescaling $N$ by a nonzero scalar. Varieties may be treated componentwise after a finite extension; we use pure-dimensional geometrically connected varieties in the geometric arguments. The integral Weil weights on all cohomology, not just its monodromy graded pieces, also follow from the alteration and the trace splitting: after passage to a strictly semistable alteration, all Frobenius eigenvalues have integral Weil weights by the weight spectral sequence, and the same power argument descends the weights. The weight filtration is stable under Galois and has finite inertia on its graded pieces; after a finite extension its grades are unramified. Thus these weight indices and string multiplicities are unchanged by finite extension.
+
+Deligne settled the curve-family case in equal characteristic; Ito extended the result to general local fields of equal characteristic \cite{Deligne,Ito}. In mixed characteristic, known cases include surfaces, abelian varieties, specified toric and abelian complete intersections \cite{RZ,Scholze,Wear}. Ito--Zou's preprint of 6 October 2026 asserts all-degree weight--monodromy for hyper-K\"ahler varieties; its Lemmas 4.2--4.3 and Theorem 4.4 use a tensor-square descent and the degree-two case \cite{IZ}. The descent itself is not a new result of this note. The unrestricted mixed-characteristic problem remains open in the sources checked. The $p$-adic analogue of Binda--Kato--Vezzani \cite{BKV} is not the $\ell\ne p$ target.
+
+\section{Reduced invariants and equal-length strings}
+For a finite-dimensional weight-graded space $V$ with nilpotent operator lowering weight by two, put
+\[
+ Q_N(V)=\ker N/(\ker N\cap\im N).
+\]
+This is a Frobenius-stable quotient, independent of the scalar used to trivialize the twist. If $b=\dim V$, then
+\begin{equation}\label{eq:qrank}
+ \dim Q_N(V)=b-2\rk N+\rk N^2.
+\end{equation}
+Indeed the restriction of $N$ to $\im N$ has kernel $\ker N\cap\im N$ and image $\im N^2$.
+
+A homogeneous string of length $s$ and centre $c$ has basis $e_0,\ldots,e_{s-1}$, $Ne_j=e_{j-1}$ for $j>0$, $Ne_0=0$, and weights $c-s+1+2j$. Write $m_{s,c}(V)$ for its multiplicity. Such decompositions exist: put $B_s=\ker N\cap\im N^{s-1}$. Choose homogeneous bottom vectors whose images form a basis of $B_s/B_{s+1}$, and lift each by $N^{s-1}$ to a homogeneous top. The resulting strings are independent: in a relation, apply the greatest remaining height above the bottom; the independent chosen bottom vectors force those coefficients to vanish, then repeat. They span since the number of vectors is $\sum_s s(\dim B_s-\dim B_{s+1})=\sum_s\dim B_s=\dim V$, the last equality by telescoping ranks. The multiplicities are intrinsic to these graded quotients with the bottom weight shifted by $s-1$. No splitting into Frobenius-stable individual strings is required. On each string the filtration $M$ has successive indices $-s+1,-s+3,\ldots,s-1$, which satisfy its defining axioms; uniqueness gives the same filtration on $V$. Hence $V$ is monodromy-pure of weight $a$ exactly when every nonzero string has $c=a$.
+
+\begin{lemma}[Equal-length test]\label{lem:strings}
+Let $U,V$ have homogeneous string multiplicities $m_{s,c}(U),m_{t,d}(V)$. On the tensor product use $D=N_U\otimes1+1\otimes N_V$. Then the dimension of the weight-$u$ subspace of $Q_D(U\otimes V)$ is
+\begin{equation}\label{eq:tensor}
+ \sum_{s\ge1}\ \sum_{c+d=u}m_{s,c}(U)m_{s,d}(V).
+\end{equation}
+In particular, $Q_D(V\otimes V)$ is pure of weight $2a$ if and only if $V$ is monodromy-pure of weight $a$ (including the zero space).
+\end{lemma}
+\begin{proof}
+For two strings of lengths $s,t$, view each as an irreducible $\mathfrak{sl}_2$-module of dimension $s,t$, with the lowering operator $N$ and Cartan eigenvalue equal to weight minus centre. This is the usual symmetric-power module in characteristic zero, with the basis rescaled to make the lowering coefficients one. The tensor product is semisimple as an $\mathfrak{sl}_2$-module; the quotient $Q_D$ counts precisely the trivial irreducible summands, since every nontrivial irreducible is a single string of length $>1$. The trivial multiplicity is $\dim\operatorname{Hom}_{\mathfrak{sl}_2}(U_s^\vee,V_t)=\mathbf 1_{s=t}$, by irreducibility and self-duality. Its Cartan degree is zero, so its weight is $c+d$. Explicitly when $s=t$, the vector $\sum_{j=0}^{s-1}(-1)^j e_j\otimes f_{s-1-j}$ is killed by $D$ and is nonzero in $Q_D$: the functional taking value $(-1)^j$ on $e_j\otimes f_{s-1-j}$ and zero off that diagonal kills $\im D$ and takes value $s$ on the vector. Summing over all strings proves \eqref{eq:tensor}. Each string of centre $c$ in $V$ contributes in weight $2c$ by pairing with itself; this proves the equivalence. Although the individual strings need not be Frobenius-stable, the weight spaces are, and every eigenvalue on their subquotients has the indicated weight.
+\end{proof}
+
+\section{A geometric bound on the defect}
+Let $Z$ be proper smooth of dimension $D$ over $K$, and let $\ZZ$ be a proper flat model over $\OO_K$ with special fibre $Y$. Write $A_m=\HH^m(Z_{\overline K})$ and $m'=2D-m$. The specialization maps $s_i:\HH^i(Y_{\bar k})\to A_i$ are induced by the constant-sheaf map to nearby cycles and proper base change; they are Galois equivariant, with inertia trivial on the source. Define $r_m$ to be the rank of the bilinear pairing
+\begin{equation}\label{eq:pair}
+ (x,y)\longmapsto \operatorname{Tr}_Z(s_m(x)\cup s_{m'}(y))\quad
+ \text{on }\HH^m(Y_{\bar k})\times\HH^{m'}(Y_{\bar k}),
+\end{equation}
+with values in $\Q(-D)$. Set $h_m=\dim Q_N(A_m)$ and $\delta_m=h_m-r_m$.
+
+\begin{theorem}[Specialization defect]\label{thm:defect}
+For any such model,
+\begin{equation}\label{eq:bound}
+ 0\le \sum_{u\ne m}\dim Q_N(A_m)_u \le \delta_m.
+\end{equation}
+If $Z$ is projective, or if $m=D$, then the nonzero sum on the left is at least two whenever it is positive. Thus $\delta_m\le1$ suffices for $Q_N(A_m)$ to be pure of weight $m$ in these cases. For arbitrary proper smooth $Z$, $\delta_m=0$ suffices.
+\end{theorem}
+\begin{proof}
+Poincar\'e duality pairs $A_m,A_{m'}$ perfectly into $\Q(-D)$. Monodromy is skew-adjoint for this pairing (after trivializing the Tate space): the cup product is Galois equivariant and inertia acts trivially on the trace target; differentiate the unipotent action, or compare the linear term in the polynomial identity for its powers. Consequently the annihilator of $\ker N$ in the complementary degree is $\im N$. Restriction to both kernels induces a perfect pairing of the reduced invariants $Q_N(A_m)$ and $Q_N(A_{m'})$. In particular $h_m=h_{m'}$.
+
+Specialization lands in $\ker N$. Properness and the finite-field weight bound \cite[Cor.~3.3.4]{Deligne} imply that the image of $s_m$ has weights at most $m$, and likewise its partner has weights at most $m'$. Frobenius equivariance of the perfect pairing implies that weight $u$ pairs only with weight $2D-u$: otherwise the spectra cannot match after the dual and Tate twist. Thus the rank of \eqref{eq:pair} is entirely supplied by the weight-$m$ and weight-$m'$ parts of the reduced images. It is at most $\dim Q_N(A_m)_m$, proving \eqref{eq:bound}.
+
+If $m=D$, the reduced pairing already makes the weight multiplicities symmetric about $m$. If $Z$ is projective, choose an ample class defined over $K$. Hard Lefschetz \cite[Thm.~4.1.1]{Deligne} gives a Galois-equivariant isomorphism $A_m\simeq A_{m'}(D-m)$ for $m\le D$ (and the inverse in the other range). It commutes with the corresponding monodromy and hence descends to $Q_N$. Together with the perfect reduced pairing this makes the weights symmetric about $m$ in every degree. A noncentral weight must then have a distinct partner with the same positive multiplicity. This gives the asserted threshold without assuming any polarization positivity.
+\end{proof}
+
+\begin{theorem}[Calculation on the special fibre]\label{thm:calc}
+Assume $\ZZ$ is proper strictly semistable, and write $Y^{(j)}$ for the disjoint union of the $j$-fold intersections of geometric irreducible components (with $Y^{(1)}$ the components). Define
+\[
+ \rho_i:\HH^i(Y^{(1)})\longrightarrow\HH^i(Y^{(2)}),
+ \qquad R_i=\ker\rho_i,
+\]
+by alternating restrictions. Let $\gamma_m:\HH^{m-2}(Y^{(2)})(-1)\to\HH^m(Y^{(1)})$ be the alternating Gysin map adjoint to $\rho_{m'}$ under the component and double-intersection Poincar\'e pairings. Then
+\begin{equation}\label{eq:geom}
+ r_m=\dim R_m-\dim(R_m\cap\im\gamma_m).
+\end{equation}
+All the spaces and maps in this formula are on the special fibre. Moreover $h_m$ can be computed using just the ranks of the $E_2$ monodromy maps of the Rapoport--Zink spectral sequence, without extracting Frobenius eigenvalues.
+\end{theorem}
+\begin{proof}
+The alternating Cech resolution of the constant sheaf on $Y$ gives a spectral sequence $C_1^{a,b}=\HH^b(Y^{(a+1)})\Rightarrow\HH^{a+b}(Y)$, $a\ge0$. This is the resolution by components and their intersections, exact on stalks by the augmented simplex complex. After a finite residue extension all components may be ordered over the residue field. Every $C_1^{a,b}$ is pure of weight $b$ by smooth proper finite-field purity. Thus higher differentials vanish by differing weights, and the edge restriction to components has image $C_2^{0,i}=R_i$. This argument does not assert that the individual Frobenius actions are semisimple.
+
+The trace of a specialized top class equals the sum of its component traces. To see the normalization, the same Cech spectral sequence in degree $2D$ identifies $\HH^{2D}(Y)$ with $\bigoplus_j\HH^{2D}(Y_j)$ since all positive-column terms vanish by dimension. Choose one geometric smooth point in the complement of other components on each $Y_j$. Over a strict henselian base, smoothness there lifts it to a section. The codimension-$D$ Gysin class of the section with supports in the smooth locus, in cohomology with twist $(D)$, extends to the entire model via cohomology with supports and restricts to the point classes on special and generic fibres; both restrictions commute with specialization by base change of cycle classes. Its special component traces are one on that component and zero on the others; its generic trace is one. These classes form a basis of the top group, proving the trace assertion. The special fibre is reduced, so no multiplicities enter. Specialization preserves products. Therefore \eqref{eq:pair} has precisely the rank of the sum of component Poincar\'e pairings restricted to $R_m\times R_{m'}$.
+
+The annihilator of $\ker\rho_{m'}$ inside $\HH^m(Y^{(1)})$ is the image of its adjoint $\gamma_m$. This follows from perfect duality and ordinary rank-nullity; the adjoint is Gysin by the projection formula, with the same alternating signs. The left radical of the restricted pairing is exactly $R_m\cap\im\gamma_m$. This proves \eqref{eq:geom}, with out-of-range cohomology interpreted as zero.
+
+For the last assertion recall the Rapoport--Zink page \cite[Satz 2.10]{RZ} in one indexing convention:
+\[
+ E_1^{a,b}=\bigoplus_{j\ge\max(0,-a)}\HH^{b-2j}(Y^{(a+2j+1)})(-j).
+\]
+We use the signs of Takeshi Saito \cite[Cor.~2.8, Prop.~2.10]{TSaito}, as displayed in K. Ito \cite[Thm.~4.1, Rem.~4.2]{KIto}: the differential is the sum of alternating restriction (from $(a,j)$ to $(a+1,j)$) and Gysin (to $(a+1,j-1)$), with terms outside the index range zero. The same incidence sign is used for restriction and its reverse Gysin. The map $N:E_1^{a,b}\to E_1^{a+2,b-2}(-1)$ is the identity on a stratum summand with $j$ replaced by $j-1$ when this index exists, and zero otherwise. The leading graded map of the logarithm is that of a unipotent inertia element minus the identity, divided by its tame parameter: higher powers of that difference lower filtration by at least four and disappear in the shift-by-two graded map. Each term has weight $b$, so $E_2=E_\infty$ by weight separation. On $A_m$ the induced weight filtration has these graded pieces; the generalized Frobenius weight decomposition identifies ranks of $N^j$ with the sums of the ranks on weight-graded pieces. In particular if $t_j=\sum_{a+b=m}\rk(N^j:E_2^{a,b}\to E_2^{a+2j,b-2j}(-j))$ for $j=0,1,2$, then $h_m=t_0-2t_1+t_2$ by \eqref{eq:qrank}. The argument uses the actual $E_2$ ranks, not the automatic monodromy symmetry on $E_1$.
+\end{proof}
+
+\section{Exact defect for strictly semistable models}
+The preceding rank inequality admits an equality in the strictly semistable case. This changes the proposed model-refinement approach: the rank cannot be increased by replacing a strictly semistable model by another of the same generic fibre.
+
+\begin{theorem}[Central rank equality]\label{thm:exact}
+For a proper strictly semistable model, without assuming weight--monodromy or projectivity,
+\begin{equation}\label{eq:exact}
+ r_m=\dim Q_N(A_m)_m,\qquad
+ \delta_m=\sum_{u\ne m}\dim Q_N(A_m)_u.
+\end{equation}
+In particular the central-weight specialization image surjects onto the central-weight part of $Q_N(A_m)$, and $r_m$ and $\delta_m$ are independent of the strictly semistable model of the same generic fibre. If $Z$ is projective or $m=D$, $\delta_m$ is even.
+\end{theorem}
+\begin{proof}
+Use the $E_1$ convention in Theorem \ref{thm:calc}. We work after a residue extension ordering the components and trivialize twists for ranks. At $E_1^{0,m}$ the kernel of $N$ is exactly the $j=0$ summand $\HH^m(Y^{(1)})$. Moreover
+\[
+ N:E_1^{-1,m}\longrightarrow E_1^{1,m-2}(-1)
+\]
+is an isomorphism: the summand $j\ge1$ is sent identically to $j-1\ge0$. If $[x]\in E_2^{0,m}$ is killed by $N$, take a cocycle representative $x$ with $Nx=d_1y$ for $y\in E_1^{1,m-2}(-1)$. Lift $y=Nz$. Since $N$ commutes with $d_1$, $x-d_1z$ is a cocycle in the $j=0$ summand. Its differential is just restriction to double intersections, so it lies in $R_m$. Conversely every element of $R_m$ maps into the kernel. Thus
+\begin{equation}\label{eq:lift}
+ R_m\twoheadrightarrow\ker(N:E_2^{0,m}\to E_2^{2,m-2}(-1)).
+\end{equation}
+The identical argument applies to $m'=2D-m$.
+
+Consider an auxiliary row-complex pairing (we need not identify its sign normalization with the generic trace). Pair $E_1^{a,b}$ with $E_1^{-a,2D-b}$ by the sum of stratum Poincar\'e pairings: the summand with index $j$ pairs with index $j+a$ on the other side, on the same stratum of dimension $D-a-2j$. The two cohomological degrees sum to $2(D-a-2j)$ and the two twists together give a trace with target $\Q(-D)$. This is a perfect pairing. With the incidence signs of T. Saito as in K. Ito \cite[Thm.~4.1, Rem.~4.2]{KIto}, $d_1:E_1^{a,b}\to E_1^{a+1,b}$ is adjoint to $d_1:E_1^{-a-1,2D-b}\to E_1^{-a,2D-b}$: each restriction is adjoint to its reverse Gysin, with the same sign, and vice versa. Hence these pairings descend to perfect pairings on $E_2$ (the annihilator of cycles is boundaries). Likewise, after trivializing twists, the monodromy arrows from $(a,b)$ and $(-a-2,2D-b+2)$ are adjoints, by the identical-stratum formula $j\mapsto j-1$. These statements use the first-page formulas only.
+
+The pairing on $E_2^{0,m}\times E_2^{0,m'}$ restricted to the two kernels in \eqref{eq:lift} therefore has radical on either side equal to the intersection of that kernel with the incoming $N$ image. Its rank equals the dimension of the reduced kernel in the central bidegree, namely $\dim Q_N(A_m)_m$ by weight separation at $E_2$. By the surjections \eqref{eq:lift}, this is also the rank pulled back to $R_m\times R_{m'}$. On the $j=0$ representatives the auxiliary pairing is exactly the sum of component traces. Its rank is $r_m$ by Theorem \ref{thm:calc}. This proves \eqref{eq:exact}. The rank cannot exceed the dimension of either reduced central specialization image; each such dimension is at most the corresponding central reduced dimension. Hence those images are full. Finally the symmetry proved in Theorem \ref{thm:defect} gives evenness. No comparison of the auxiliary pairing with the full generic cup product, beyond the separately proved component rank formula, is required.
+\end{proof}
+
+\paragraph{Individual weight-slice ranks.}
+For $a+b=m$, use the dimensions and ranks
+\begin{align*}
+ e&=\dim E_2^{a,b},\quad o=\rk(N:E_2^{a,b}\to E_2^{a+2,b-2}(-1)),\\
+ i&=\rk(N:E_2^{a-2,b+2}\to E_2^{a,b}(-1)),\\
+ v&=\rk(N^2:E_2^{a-2,b+2}\to E_2^{a+2,b-2}(-2)).
+\end{align*}
+Then
+\begin{equation}\label{eq:slicerank}
+ \dim Q_N(A_m)_b=e-o-i+v.
+\end{equation}
+The intersection of the incoming image with the outgoing kernel has dimension $i-v$. Thus $r_m$ is the $a=0$ instance, and the defect is the sum over $a\ne0$. Summing over all $a$ also recovers $t_0-2t_1+t_2$. The two calculations give a consistency test rather than estimates of independent geometric quantities.
+
+\begin{proposition}[Lower-weight lifting obstructions]\label{prop:lower}
+For $a\ge1$, $a+b=m$, put $C_b^a=\HH^b(Y^{(a+1)})$ for $a\ge0$ and zero for $a<0$. Write $\rho:C_b^a\to C_b^{a+1}$ for alternating restriction and $g:C_b^a\to C_{b+2}^{a-1}(1)$ for alternating Gysin (when $a\ge1$), with the same incidence signs, and set $R_b^a=\ker\rho$. With compatible twists understood, set
+\begin{align*}
+ L_{1,b}&=g(R_b^1)/g(\rho C_b^0),\\
+ L_{a,b}&=g(R_b^a)/\bigl(g(R_b^a)\cap (\rho C_{b+2}^{a-2})(1)\bigr),\quad a\ge2.
+\end{align*}
+Then $\dim Q_N(A_m)_{m-a}=\dim L_{a,b}$. If $Z$ is projective or $m=D$, in particular,
+\begin{equation}\label{eq:lower}
+ \delta_m=2\sum_{a\ge1}\dim L_{a,m-a}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $a\ge1$, $\ker N$ on $E_1^{a,b}$ is $C_b^a$ (the $j=0$ summand) and $N:E_1^{a-1,b}\to E_1^{a+1,b-2}(-1)$ is surjective. The cycle adjustment in \eqref{eq:lift} shows $R_b^a$ surjects onto the kernel on $E_2^{a,b}$. We determine which of these representatives have class in the incoming $N$ image on $E_2$.
+
+Trivialize twists. Each $x\in R_b^a$ has a distinguished lift $\widetilde x$ in the $j=1$ summand of $E_1^{a-2,b+2}(1)$ with $N\widetilde x=x$. This summand exists for every $a\ge1$. By the differential formula, $d_1\widetilde x=g(x)$ in $C_{b+2}^{a-1}(1)$: the restriction term vanishes since $\rho x=0$. If $a\ge2$ all other lifts differ by a vector in $C_{b+2}^{a-2}(1)$; their differentials differ by a restriction from that space. If $a=1$ the lift is unique, since $N$ has zero kernel at column $-1$.
+
+If $[x]$ lies in the incoming $N$ image, then $x=Nz+d_1y$ for a cocycle $z$ and $y\in E_1^{a-1,b}$. For $a\ge2$, $N:E_1^{a-3,b+2}(1)\to E_1^{a-1,b}$ is surjective, so lift $y=Ny'$ and replace $z$ by $z+d_1y'$. This gives a closed lift of $x$ itself. Its existence is equivalent to $g(x)$ being a restriction from $C_{b+2}^{a-2}(1)$. For $a=1$, the image of $N:E_1^{-2,b+2}(1)\to E_1^{0,b}$ consists of the $j\ge1$ terms. Decompose $y=y_0+y_+$ with $y_0\in C_b^0$ and lift $y_+$ as before. The adjusted equality is $x-\rho y_0=Nz'$ for a cocycle $z'$. Its unique possible lift is closed exactly when $g(x)=g(\rho y_0)$. Since $\rho^2=0$, $g(\rho C_b^0)\subset g(R_b^1)$. The two quotient formulas follow. Weight separation and Theorem \ref{thm:exact} give \eqref{eq:lower} using symmetry.
+\end{proof}
+
+For two components with no triple intersections the only positive column is $a=1$. There $E_2^{1,b}=C_b^1/\rho C_b^0$ and the incoming monodromy image is the image of $\ker g$ in this quotient. The reduced dimension is $\dim C_b^1/(\ker g+\rho C_b^0)=\rk g-\rk(g\rho)$, confirming the exceptional first-column formula. For $a\ge2$, $d_1^2=0$ shows that $g(x)$ for $x\in R_b^a$ is a restriction cocycle, not that it is a restriction boundary. This is closely related to the restriction/Gysin conditions in M. Saito \cite[Prop.~2.2, \S2.5]{Saito}; no priority for the underlying homological algebra is claimed.
+
+\section{Consequences for a self-product}
+For $X$ of dimension $d$, set $Z=X\times_K X$ (so $D=2d$). Put $m_{a,s,c}=m_{s,c}(V_a)$ and $m_{a,s}=\sum_c m_{a,s,c}$. Kunneth is equivariant, and the monodromy on each summand is the tensor derivation. Lemma \ref{lem:strings} gives the following defect test for any proper model of $Z$:
+\begin{corollary}\label{cor:square}
+For $0\le m\le4d$,
+\begin{align}
+ h_m&=\sum_{a+b=m}\sum_s m_{a,s}m_{b,s},\label{eq:squares}\\
+ \sum_{a+b=m}\sum_s\ \sum_{c+c'\ne m}m_{a,s,c}m_{b,s,c'}&\le\delta_m.\label{eq:squarebound}
+\end{align}
+All pairs are ordered. In degree $m=2w$, $\delta_{2w}=0$ implies weight--monodromy for $V_w$. If $X$ is projective, or $w=d$, $\delta_{2w}\le1$ already suffices. More generally the number of off-centre strings in $V_w$, counted with multiplicity, is bounded by $\delta_{2w}$.
+\end{corollary}
+\begin{proof}
+Use Kunneth, additivity of $Q_N$ for direct sums, \eqref{eq:tensor} and Theorem \ref{thm:defect}. In particular the $(w,w)$ summand detects each string by its own tensor square. For the threshold one, $Z$ is projective if $X$ is projective, and $2w=D$ if $w=d$. No algebraic Kunneth projector is required, since the cohomological splitting is Galois equivariant.
+\end{proof}
+
+\begin{corollary}[Alteration and universal test]\label{cor:univ}
+Let $Z'$ be a smooth projective variety admitting a proper strictly semistable model after a finite extension of $K$, of the same dimension as the geometrically connected target, and let $f:Z'\to X\times X$ be a proper generically finite dominant morphism over that extension. If $\delta_{2w}\le1$ for the model of $Z'$, then weight--monodromy holds for $H^w(X)$. The following two universal statements are equivalent:
+\begin{enumerate}
+\item Weight--monodromy for all proper smooth varieties over non-Archimedean local fields with finite residue field, for $\ell\ne p$.
+\item For all projective strictly semistable models with smooth generic fibre and for every even degree $m$, the defect computed in Theorem \ref{thm:calc} satisfies $\delta_m\le1$.
+\end{enumerate}
+The same equivalence holds when restricted to mixed-characteristic local fields.
+\end{corollary}
+\begin{proof}
+For the first assertion, pullback and degree-normalized pushforward split $H^{2w}(X\times X)$ off $H^{2w}(Z')$, by the projection formula and Poincar\'e duality: $f_* f^*=(\deg f)\operatorname{id}$, with total generic degree nonzero in the characteristic-zero coefficient field, even if divisible by $\ell$. There is no net Tate twist since the dimensions agree. This is the standard alteration argument (cf.~\cite[Rem.~7.2]{Ito}). The splitting is Galois equivariant, hence compatible with $N$ and gives a direct summand on $Q_N$. Apply Theorem \ref{thm:defect} to the projective $Z'$, then Lemma \ref{lem:strings} to the $(w,w)$ summand and descend along the finite extension. For (2) implies (1), such a projective strictly semistable alteration exists by de Jong's theorem \cite[Thm.~6.5]{dJ}: take a proper model of the product, use an alteration after finite base extension, with projective compactification; properness of the target makes the alteration source proper over the original trait, hence proper over the extended trait as well (the latter is separated over the former). Its open immersion into the projective compactification is then proper; its image is closed and dense, hence is the whole compactification. Handle geometrically connected components after finite extension as above. For (1) implies (2), the conjecture in degree $m$ makes $Q_N(A_m)$ pure of weight $m$; Theorem \ref{thm:exact} gives $\delta_m=0$. Alternatively, Illusie's local invariant cycle theorem \cite[\S3.8, Conj.~3.9 and Cor.~3.11]{Illusie} assumes weight--monodromy in all degrees and $E_2$-degeneration, and gives $\im s_i=\ker N$ in every degree. Reduced duality then gives $r_m=h_m$. The latter conditional theorem is not used to prove the unconditional equality \eqref{eq:exact}.
+\end{proof}
+
+\section{Two failure tests and the remaining geometry}
+\paragraph{A single invariants bound does not suffice.}
+At the level of Weil--Deligne linear algebra, let $U$ be a length-two string with bottom weight $2$, top weight $4$ (Frobenius eigenvalues $q,q^2$), and $V=U\oplus U^\vee(-2)$. On the dual summand use minus the transpose monodromy, as required by the evaluation pairing. The natural hyperbolic pairing is symmetric, equivariant and valued in $\Q(-2)$. The centres are $3$ and $1$, whereas the desired weight is $2$. Both invariant weights, $2$ and $0$, are at most $2$, and the full weight multiset is symmetric about $2$. Nevertheless $V$ is not monodromy-pure. The reduced invariants of $V\otimes V$ have weights $6,4,4,2$, each occurrence counted. This is an abstract example, not cohomology of a counterexample variety. It excludes the inference from one upper bound and duality to purity.
+
+\begin{proposition}[Obstruction for unmodified products]\label{prop:naive}
+Let $\mathcal X$ be any proper flat model of $X$, and put $r_a^X$ for its specialization-pairing rank in degree $a$. On the unmodified product model $\mathcal X\times_{\OO_K}\mathcal X$ one has
+\begin{align}
+ r_m^{\rm prod}&=\sum_{a+b=m}r_a^X r_b^X,\label{eq:prodrank}\\
+ \delta_m^{\rm prod}&\ge\sum_{a+b=m}\sum_{s\ge2}m_{a,s}m_{b,s}.\label{eq:prodobst}
+\end{align}
+In degree $2w$ the lower bound is at least $\sum_{s\ge2}m_{w,s}^2$. If $\mathcal X$ is strictly semistable and $Q_N(H^a(X))$ is pure of weight $a$ for all $a$ (in particular if weight--monodromy holds in all degrees), equality holds in \eqref{eq:prodobst}. Thus a nontrivial monodromy string forces a positive defect on the unmodified model, even for a variety satisfying the conjecture.
+\end{proposition}
+\begin{proof}
+Kunneth on both fibres identifies the degree-$m$ specialization map with the direct sum of $s_a^X\otimes s_b^X$ over $a+b=m$. This follows by naturality of specialization for the two projections and compatibility with products. On the generic product, Poincar\'e duality pairs each such summand only with the summand of bidegree $(2d-a,2d-b)$, by the degree of the two factor traces. On these blocks the bilinear form is the tensor product of the two specialization pairings, up to the graded commutativity sign. Ranks of tensor products multiply and ranks of these disjoint blocks add. This proves \eqref{eq:prodrank}. Theorem \ref{thm:defect} and \eqref{eq:qrank} give $r_a^X\le m_{a,1}$; subtract \eqref{eq:prodrank} from \eqref{eq:squares} to obtain \eqref{eq:prodobst}. Under the stated purity and strict semistability hypotheses, Theorem \ref{thm:exact} gives $r_a^X=m_{a,1}$. Substitution proves equality. The $(w,w)$ block gives the stated lower bound in degree $2w$.
+\end{proof}
+
+\paragraph{A genuine geometric failure of the naive product.}
+Let $E$ be a split multiplicative elliptic curve with split $I_n$ special fibre, $n\ge3$, in its proper regular semistable model $\mathcal E$ (for example a Tate curve with Tate parameter of valuation $n$). The special fibre is a cycle of rational curves; its $H^1$ is pure of weight zero, by the component Cech complex, and $H^2$ is the sum of the component top classes. On the generic $H^1(E)$ the monodromy has one length-two string with weights $0,2$ (the Tate curve exact sequence); $H^0,H^2$ have one length-one string each. Thus \eqref{eq:squares} gives $h_2=3$ on $E\times E$. Consider the proper flat but not regular product model $\mathcal E\times_{\OO_K}\mathcal E$. Specialization is compatible with Kunneth. In $H^2(E\times E)$ the two summands $H^0\otimes H^2$ and $H^2\otimes H^0$ are attained by specialization (top trace is surjective on each curve) and pair perfectly with each other. The $H^1\otimes H^1$ contribution to the specialization image lies in the tensor square of the weight-zero invariant line, so pairs to zero with the image: it has weight zero, and the entire image has weights at most two. Hence the rank is exactly $2$, and $\delta_2=1$. The omitted reduced invariant is the length-one tensor constituent, of weight two. In the generic surface it is represented by the diagonal class minus the horizontal and vertical point-divisor classes; its square is $-2$ (the diagonal and the two fibres have self-intersection zero; each meets the other two with intersection number one). The product model cannot supply that class in its specialization image. This is a failure of the model, not of weight--monodromy. Any strictly semistable model of this surface has defect zero by the known curve case, tensor-product purity, and Theorem \ref{thm:exact}. In particular one cannot prove universal rank equality by multiplying specialization images from the factors. For a direct matrix check, choose a symplectic basis $e_0,e_1$ of $H^1(E)$ with $Ne_1=e_0$ after rescaling monodromy and $Ne_0=0$. On the four tensors in $H^1\otimes H^1$, $N$ sends $e_0e_1,e_1e_0$ to $e_0e_0$ and $e_1e_1$ to $e_0e_1+e_1e_0$. Thus $\dim A_2=6$, $\rk N=2$, $\rk N^2=1$, and $h_2=3$. The tensor pairing is minus the tensor product of the two alternating forms, by the Kunneth sign. Hence $e_0e_1-e_1e_0$ has square $-2$, whereas $e_0e_0$ belongs to the radical of the naive image. The other two basis classes pair by the matrix $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. This gives rank two on the naive image and three after adjoining the missing invariant.
+
+\paragraph{Exact rank gain from a naive product to strict semistability.}
+Suppose $\mathcal X$ is strictly semistable and $\mathcal Z$ is any strictly semistable model of the same self-product generic fibre (allowing a finite base extension on which $\mathcal Z$ is defined; the naive product pairing rank is unchanged by base change). Theorems \ref{thm:exact} and \ref{lem:strings} and the product formula give
+\begin{equation}\label{eq:gain}
+ r_m(\mathcal Z)-r_m^{\rm prod}
+ =\sum_{a+b=m}\ \sum_{\substack{s,c,c'\\ c+c'=m\\(s,c,c')\ne(1,a,b)}}
+ m_{a,s,c}\,m_{b,s,c'}.
+\end{equation}
+Indeed the first rank counts all equal-length pairs of central total weight; the naive rank counts only pairs of length one separately centred in degrees $a,b$. The string multiplicities by length and weight do not change under finite extension, as noted in Section 1. In the known pure case the gain is exactly the sum over $s\ge2$ in \eqref{eq:prodobst}. The equality concerns ranks, not a canonical decomposition into geometric cycles. It does not assert existence of a strictly semistable model of the self-product without alteration. Alterations changing the generic fibre are subject instead to the direct-summand argument of Corollary \ref{cor:univ}.
+
+\paragraph{What still needs to be proved.}
+For a projective strictly semistable model, the missing uniform estimate, in the notation of Theorem \ref{thm:calc}, is
+\begin{equation}\label{eq:missing}
+ \dim R_m-\dim(R_m\cap\im\gamma_m)\ \ge\ t_0-2t_1+t_2-1
+ \qquad(m\text{ even}).
+\end{equation}
+It is enough to establish this for one projective strictly semistable alteration of each self-product in each tested degree. Theorem \ref{thm:exact} now identifies the defect exactly with noncentral length-one multiplicities. In particular, once strict semistability has been achieved, further modifications of the same generic fibre cannot change the rank in \eqref{eq:missing}; model refinement alone does not resolve the conjecture. The gain from an initially nonsemistable product is quantified by \eqref{eq:gain}. For projective generic fibre, the remaining estimate is equivalent to vanishing of the lower-weight obstruction spaces in \eqref{eq:lower} in the tested even degrees. The explicit conditions are $g(R_b^1)=g(\rho C_b^0)$ and $g(R_b^a)\subset(\rho C_{b+2}^{a-2})(1)$ for $a\ge2$, with $a+b=m$. No general proof of those conditions has been found. The more focused next attack is to force these restriction-boundary relations on a suitable self-product alteration, using geometric information about restriction/Gysin images (for example primitive pairings), rather than increasing central specialization ranks. This remains an open step closely related to Saito's nondegeneracy problem, not a new unconditional case.
+
+\section{Relation to earlier work and scope}
+Deligne's finite-field weight estimates, Rapoport--Zink's spectral sequence, de Jong's alterations, and Illusie's conditional local invariant-cycle theorem are essential established inputs. Saito \cite[Thms.~0.2--0.4]{Saito} reduces weight--monodromy to nondegeneracy on primitive restriction/Gysin images, conditionally deriving it from the standard conjectures. The pairing above is instead the ordinary complementary-degree pairing on compatible component classes, and the defect compares it to length-one generic monodromy strings. Its even-degree self-product criterion and quantitative threshold do not imply the required geometric nondegeneracy. The exact central rank identity and lower-weight lifting formulas in the revision are consequences of the established first-page differential, monodromy and stratum duality formulas, including the signs in Takeshi Saito's treatment. The lower-weight calculation is particularly close to M. Saito's Proposition~2.2. Ito--Zou \cite[Lemmas 4.2--4.3]{IZ} explicitly prove descent from full tensor-square purity in their special geometric setting; our use of only the reduced invariants and the rank of specialized pairings is the narrower test proved here. Hansen--Zavyalov's local nearby-cycle purity is likewise not a proof of global cohomological purity \cite[Remark 1.4.4]{HZ}. Passing to global cohomology must control the failure of exactness for monodromy kernels. Targeted source comparisons did not establish a priority claim for the rank-defect formulation. The exact central identity is consistent with Illusie's local invariant-cycle theorem when its additional hypotheses hold, but uses no such weight--monodromy hypothesis and asserts reduced central surjectivity, not full invariant-cycle surjectivity. The exact defect identity and quantitative naive-model comparison were not located stated in these terms in the targeted sources; all rely on classical machinery, and neither priority nor exhaustiveness of the search is claimed. This note preserves finite rank tests, an exact central rank computation and a quantitative product-model obstruction, not a proof of the conjecture or an unconditional new geometric family.
+
+\paragraph{AI disclosure.} This investigation, mathematical drafting, internal proof checks, source search and typesetting used substantial assistance from OpenAI ChatGPT (normal Chat). The contact addresses above are not an assertion of independent human verification. No external posting, submission, external agent, or private research source was used. The revised version includes an internal adversarial rereading of the original source and a fresh rederivation of the tensor and specialization ranks within the same Chat session. As a limited sanity check, exact rational arithmetic on the tensor derivation for all $64$ pairs of string lengths $1$ through $8$ checked all $512$ individual weight slices using the incoming/outgoing rank identity \eqref{eq:slicerank}, as well as the total reduced ranks and the explicit elliptic matrices above. These finite checks concern linear algebra only, not geometric evidence for the conjecture. The arguments have not been independently refereed by another person or formally verified.
+
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{mathdb} MathDB, \emph{Weight--monodromy conjecture}, problem 378011, \url{https://mathdb.com/p/378011/weight-monodromy-conjecture}. Accessed 12 December 2026.
+\bibitem{Deligne} P. Deligne, La conjecture de Weil. II, Publ. Math. IHES \textbf{52} (1980), 137--252. \href{https://doi.org/10.1007/BF02684780}{doi:10.1007/BF02684780}.
+\bibitem{RZ} M. Rapoport and T. Zink, \emph{\"Uber die lokale Zetafunktion von Shimuravariet\"aten. Monodromiefiltration und verschwindende Zyklen in ungleicher Charakteristik}, Invent. Math. \textbf{68} (1982), 21--101, especially Satz 2.10.
+\bibitem{Illusie} L. Illusie, Autour du th\'eor\`eme de monodromie locale, Ast\'erisque \textbf{223} (1994), 9--57, Cor. 3.11, p.42. \url{https://www.numdam.org/item/AST_1994__223__9_0/}.
+\bibitem{dJ} A. J. de Jong, Smoothness, semi-stability and alterations, Publ. Math. IHES \textbf{83} (1996), 51--93. \url{https://www.numdam.org/item/PMIHES_1996__83__51_0/}.
+\bibitem{Ito} T. Ito, Weight-monodromy conjecture over equal characteristic local fields, Amer. J. Math. \textbf{127} (2005), 647--658. \url{https://arxiv.org/abs/math/0308141}.
+\bibitem{TSaito} T. Saito, Weight spectral sequences and independence of $\ell$, J. Inst. Math. Jussieu \textbf{2} (2003), 583--634, Cor.~2.8 and Prop.~2.10. \href{https://doi.org/10.1017/S1474748003000173}{doi:10.1017/S1474748003000173}.
+\bibitem{KIto} K. Ito, On a torsion analogue of the weight-monodromy conjecture, Doc. Math. \textbf{26} (2021), 1729--1770, Thm.~4.1 and Rem.~4.2, pp.~1744--1745. \href{https://doi.org/10.4171/DM/854}{doi:10.4171/DM/854}.
+\bibitem{Saito} M. Saito, Monodromy Filtration and Positivity, preprint, version 11 (2003), \url{https://arxiv.org/abs/math/0006162}.
+\bibitem{Scholze} P. Scholze, Perfectoid spaces, Publ. Math. IHES \textbf{116} (2012), 245--313, \S9. \url{https://arxiv.org/abs/1111.4914}.
+\bibitem{Wear} P. Wear, Perfectoid covers of abelian varieties and the weight-monodromy conjecture, Theorem 1.1.2, \url{https://arxiv.org/abs/2303.05610}.
+\bibitem{BKV} F. Binda, H. Kato and A. Vezzani, On the $p$-adic weight-monodromy conjecture for complete intersections in toric varieties, Invent. Math. \textbf{241} (2025), 559--603. \href{https://doi.org/10.1007/s00222-025-01344-x}{doi:10.1007/s00222-025-01344-x}.
+\bibitem{HZ} D. Hansen and B. Zavyalov, Arithmetic Properties of $\ell$-adic Etale Cohomology and Nearby Cycles of Rigid-Analytic Spaces, \url{https://arxiv.org/html/2301.01800v2}.
+\bibitem{IZ} K. Ito and H. Zou, Semisimplicity, Purity and Mumford--Tate Conjecture for hyper-K\"ahler Varieties, preprint, 6 October 2026, \url{https://arxiv.org/html/2610.07890v1}.
+\end{thebibliography}
+\end{document}
