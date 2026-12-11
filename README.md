@@ -6,11 +6,11 @@
 
 The paper bounds the defect using correspondences on the strata of a semistable model. It identifies which reverse correspondences would suffice for the trace test. Constructing them generally remains open.
 
-## First working paper
+## Specialization rank and product resolutions
 
-[Read the working paper (PDF, 11 pages)](weight-monodromy-rank-defect.pdf) · [LaTeX source](weight-monodromy-rank-defect.tex)
+[Read the working paper (PDF, 19 pages)](weight-monodromy-rank-defect.pdf) · [LaTeX source](weight-monodromy-rank-defect.tex)
 
-The paper bounds the contribution of monodromy strings with the wrong central weight by a defect in the rank of a specialization pairing. A self-product gives a quantitative criterion.
+The paper bounds the contribution of monodromy strings with the wrong central weight by a defect in the rank of a specialization pairing. The revised proof constructs exceptional correspondences on resolutions of products and computes their pairing at double crossings. Global incidence nondegeneracy is still needed.
 
 These are partial results. The general conjecture remains unresolved by this work. The papers were developed with substantial AI assistance and have not undergone independent peer review. No priority claim is made.
 
