@@ -8,9 +8,9 @@ The paper bounds the defect using correspondences on the strata of a semistable 
 
 ## Specialization rank and product resolutions
 
-[Read the working paper (PDF, 19 pages)](weight-monodromy-rank-defect.pdf) · [LaTeX source](weight-monodromy-rank-defect.tex)
+[Read the working paper (PDF, 27 pages)](weight-monodromy-rank-defect.pdf) · [LaTeX source](weight-monodromy-rank-defect.tex)
 
-The paper bounds the contribution of monodromy strings with the wrong central weight by a defect in the rank of a specialization pairing. The revised proof constructs exceptional correspondences on resolutions of products and computes their pairing at double crossings. Global incidence nondegeneracy is still needed.
+The paper bounds the contribution of monodromy strings with the wrong central weight by a defect in the rank of a specialization pairing. The revised proof constructs exceptional correspondences on resolutions of products and computes their pairing at double crossings. It also explains how domination by an equal-characteristic degeneration can transfer the conjecture. Constructing such a degeneration in general remains open.
 
 These are partial results. The general conjecture remains unresolved by this work. The papers were developed with substantial AI assistance and have not undergone independent peer review. No priority claim is made.
 
