@@ -8,9 +8,9 @@ The paper bounds the defect using correspondences on the strata of a semistable 
 
 ## Specialization rank and product resolutions
 
-[Read the working paper (PDF, 72 pages)](weight-monodromy-rank-defect.pdf) · [LaTeX source](weight-monodromy-rank-defect.tex)
+[Read the working paper (PDF, 91 pages)](weight-monodromy-rank-defect.pdf) · [LaTeX source](weight-monodromy-rank-defect.tex)
 
-The paper relates specialization to monodromy and studies when a marked degeneration admits a smoothing. The extension tracks cotangent torsion through ramification, resolution and vertical modifications. Constructing a suitable dominating source remains open.
+The paper relates specialization to monodromy and studies obstructions to smoothing. It follows these obstructions through proper maps and correspondence supports, including a construction where the motive splits off but the obstruction persists. Constructing a suitable dominating source remains open.
 
 These are partial results. The general conjecture remains unresolved by this work. The papers were developed with substantial AI assistance and have not undergone independent peer review. No priority claim is made.
 
